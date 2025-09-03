@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Certificate of Completion</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Roboto&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            padding: 40px;
+            background-color: #f4f4f4;
+            font-family: 'Roboto', sans-serif;
+        }
+
+        .certificate-container {
+            max-width: 900px;
+            margin: auto;
+            background: white;
+            border: 12px solid #00a65a;
+            padding: 50px 60px;
+            box-shadow: 0 0 25px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 30px;
+        }
+
+        .logo {
+            height: 80px;
+            margin-right: 20px;
+        }
+
+        .company-name {
+            font-size: 28px;
+            font-weight: bold;
+            color: #00a65a;
+            font-family: 'Playfair Display', serif;
+        }
+
+        h1.title {
+            font-family: 'Playfair Display', serif;
+            font-size: 36px;
+            color: #00a65a;
+            margin-bottom: 10px;
+        }
+
+        p.subtitle {
+            font-size: 18px;
+            color: #666;
+            margin-bottom: 30px;
+        }
+
+        .recipient {
+            font-size: 26px;
+            color: #222;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .course {
+            font-size: 20px;
+            color: #555;
+            margin: 10px 0;
+        }
+
+        .date {
+            margin-top: 30px;
+            font-size: 18px;
+            color: #666;
+        }
+
+        .signature-section {
+            margin-top: 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .signature {
+            text-align: center;
+            width: 45%;
+        }
+
+        .signature-line {
+
+            margin-top: 50px;
+            width: 100%;
+        }
+
+        .signature-label {
+            border-top: 1px solid #444;
+            margin: 10px;
+            font-size: 14px;
+            color: #444;
+        }
+    </style>
+</head>
+<body>
+    <div class="certificate-container">
+        <div class="header">
+            <img src="{{ logo_url }}" alt="Company Logo" class="logo">
+            <div class="company-name">{{ company_name }}</div>
+        </div>
+
+        <h1 class="title">Certificate of Completion</h1>
+        <p class="subtitle">This certificate is proudly presented to</p>
+
+        <p class="recipient">{{ name }}</p>
+
+        <p class="course">for successfully completing the course:</p>
+        <h2 style="color: #333; margin-top: 0;">{{ course }}</h2>
+
+        <p class="date">Date: {{ date }}</p>
+
+        <div class="signature-section">
+            <div class="signature">
+                <div class="signature-line"><i>Alok Kumar</i></div>
+                <div class="signature-label">Instructor's Signature</div>
+            </div>
+            <div class="signature">
+                <div class="signature-line"><i>Anshu Kumar</i></div>
+                <div class="signature-label">Instructor's Signatory</div>
+            </div>
+            <div class="signature">
+                <div class="signature-line"><i>Anoop Kumar</i></div>
+                <div class="signature-label">Authorized Signatory</div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

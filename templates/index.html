@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Book Recommender System</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/css/bootstrap.min.css"
+          integrity="sha384-SgOJa3DmI69IUzQ2PVdRZhwQ+dy64/BUtbMJw1MZ8t5HZApcHrRKUc4W0kG879m7"
+          crossorigin="anonymous">
+
+    <style>
+        body {
+            margin: 0;
+            background-color: black;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .navbar {
+            background-color: #00a65a;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 30px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        }
+
+        .navbar-brand {
+            color: white;
+            font-size: 24px;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .navbar-menu {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+            margin: 0;
+            padding: 0;
+        }
+
+        .navbar-menu li a {
+            color: white;
+            text-decoration: none;
+            font-size: 16px;
+            transition: color 0.3s ease;
+        }
+
+        .navbar-menu li a:hover {
+            text-decoration: underline;
+            color: #e0e0e0;
+        }
+
+        @media (max-width: 600px) {
+            .navbar {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .navbar-menu {
+                flex-direction: column;
+                gap: 10px;
+                margin-top: 10px;
+            }
+        }
+
+        .text_white {
+            color:#298D96;
+            margin-top: 10px;
+        }
+
+        .card-body {
+            border: 2px solid #787373;
+            border-radius: 10px;
+            padding: 10px;
+            background-color: #1c1c1c;
+            height: 100%;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card-body:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(255, 255, 255, 0.1);
+        }
+
+        img.card-img-top {
+            height: 300px;
+            width: 100%;
+            object-fit: cover;
+            border-radius: 5px;
+        }
+
+        a {
+            color: black;
+            font-size: 20px;
+        }
+
+        h1.text_white {
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 36px;
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar">
+    <a class="navbar-brand" href="/">My Book Recommender</a>
+    <ul class="navbar-menu">
+        <li><a href="/">Home</a></li>
+        <li><a href="/recommend">Recommend</a></li>
+        <li><a href="#">Contact</a></li>
+    </ul>
+</nav>
+
+<div class="container py-5">
+    <h1 class="text_white">Top 50 Books</h1>
+    <div class="row">
+        {% for i in range(book_name|length) %}
+        <div class="col-md-3 col-sm-6 mb-4 d-flex align-items-stretch">
+            <div class="card-body text_white">
+                <img class="card-img-top" src="{{ image[i] }}" alt="Book Image">
+                <h5 class="text-center"><i>{{ book_name[i] }}</i></h5>
+                <p class="text-center"><i> Author :  {{ author[i] }}</i></p>
+                <p class="text-center">Votes : {{ rating[i] }}</p>
+                <p class="text-center">Rating : {{ avg_rating[i] }}</p>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+</body>
+</html>
